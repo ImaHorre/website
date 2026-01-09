@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "WebFetch(domain:peakemulsions.com)",
+      "WebFetch(domain:samplix.com)",
+      "WebFetch(domain:transpoco.com)",
+      "Bash(timeout:*)",
+      "Bash(git init:*)"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 20% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 6%;
+    --primary: 184 62% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 169 100% 32%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 8% 96%;
+    --muted-foreground: 210 7% 46%;
+    --accent: 210 8% 96%;
+    --accent-foreground: 210 20% 6%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 12% 89%;
+    --input: 214 12% 89%;
+    --ring: 184 62% 32%;
+    --radius: 0.5rem;
+
+    /* Custom variables */
+    --container-padding: 1.5rem;
+    --section-spacing: 6rem;
+    --animation-duration: 250ms;
+    --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --animation-duration: 0ms;
+    }
+
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --container-padding: 2rem;
+      --section-spacing: 8rem;
+    }
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Focus visible styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Typography improvements */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-foreground;
+  }
+
+  /* Skip to content link */
+  .skip-to-content {
+    @apply absolute -top-10 left-0 z-50 bg-brand-primary-500 text-white px-6 py-3 transform -translate-y-full transition-transform;
+  }
+
+  .skip-to-content:focus {
+    @apply translate-y-0 top-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
