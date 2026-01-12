@@ -15,6 +15,7 @@ export default function PeopleGrid({ title, subtitle, people }: Props) {
         <h2 className="text-3xl font-semibold tracking-tight text-neutral-900 sm:text-[40px]">
           {title}
         </h2>
+
         {subtitle ? (
           <p className="max-w-3xl text-base leading-relaxed text-neutral-700 sm:text-lg">
             {subtitle}
@@ -29,7 +30,8 @@ export default function PeopleGrid({ title, subtitle, people }: Props) {
             className={cn(
               "group overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm",
               "transition-transform duration-300 hover:-translate-y-1 hover:shadow-md",
-              "focus-within:ring-2 focus-within:ring-[#1f7a83] focus-within:ring-offset-2"
+              "focus-within:ring-2 focus-within:ring-[#1f7a83] focus-within:ring-offset-2",
+              "flex h-full flex-col"
             )}
           >
             <div className="relative aspect-[4/5] bg-neutral-100">
@@ -46,7 +48,7 @@ export default function PeopleGrid({ title, subtitle, people }: Props) {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-black/0" />
 
-              {/* Name + Role (bigger, primary) */}
+              {/* Name + Role */}
               <div className="absolute bottom-0 left-0 right-0 p-4">
                 <p className="text-base font-semibold leading-tight text-white sm:text-lg">
                   {p.name}
@@ -55,42 +57,51 @@ export default function PeopleGrid({ title, subtitle, people }: Props) {
               </div>
             </div>
 
-            <div className="p-5">
-              {/* Qualifications (smaller, secondary) */}
-              {p.qualifications ? (
-                <p className="text-xs font-medium tracking-wide text-[#1f7a83]">
-                  {p.qualifications}
+            {/* Content */}
+            <div className="flex flex-1 flex-col p-5">
+              {/* Qualifications section - fixed height */}
+              <div className="h-8 flex items-start">
+                {p.qualifications ? (
+                  <p className="text-xs font-medium tracking-wide text-[#1f7a83] line-clamp-2">
+                    {p.qualifications}
+                  </p>
+                ) : null}
+              </div>
+
+              {/* Bio section - fixed height */}
+              <div className="h-14 flex items-start">
+                <p className="text-sm leading-relaxed text-neutral-700 line-clamp-3">
+                  {p.bio}
                 </p>
-              ) : null}
+              </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-neutral-700">
-                {p.bio}
-              </p>
+              {/* Actions pinned to bottom */}
+              <div className="mt-auto pt-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {p.linkedin ? (
+                    <a
+                      href={p.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-50"
+                      aria-label={`LinkedIn profile for ${p.name}`}
+                    >
+                      <LinkedInIcon className="h-4 w-4" />
+                      LinkedIn
+                    </a>
+                  ) : null}
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                {p.linkedin ? (
-                  <a
-                    href={p.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-50"
-                    aria-label={`LinkedIn profile for ${p.name}`}
-                  >
-                    <LinkedInIcon className="h-4 w-4" />
-                    LinkedIn
-                  </a>
-                ) : null}
-
-                {p.email ? (
-                  <a
-                    href={`mailto:${p.email}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-50"
-                    aria-label={`Email ${p.name}`}
-                  >
-                    <MailIcon className="h-4 w-4" />
-                    Email
-                  </a>
-                ) : null}
+                  {p.email ? (
+                    <a
+                      href={`mailto:${p.email}`}
+                      className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-50"
+                      aria-label={`Email ${p.name}`}
+                    >
+                      <MailIcon className="h-4 w-4" />
+                      Email
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </div>
           </article>

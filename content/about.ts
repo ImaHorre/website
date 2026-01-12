@@ -29,8 +29,8 @@ export type Person = {
     {
       name: "Nastasia Okulova",
       role: "CEO • Co-founder",
-      qualifications: "PhD Nanotechnology",
-      bio: "Leads commercialization, partnerships, and product strategy.",
+      qualifications: "PhD Nanotechnology and 10 years experience in etc. ",
+      bio: "Insert pls",
       imageSrc: "/images/team/Nastasia .jpg",
       imageAlt: "Portrait of Co-founder 1",
       linkedin: "#",
@@ -40,7 +40,7 @@ export type Person = {
       name: "Conor O'Sullivan",
       role: "CTO • Co-founder",
       qualifications: "MSc Chemical Enginnering",
-      bio: "Owns the technical roadmap, validation plan, and R&D execution.",
+      bio: "Product development",
       imageSrc: "/images/team/conor.jpg",
       imageAlt: "Portrait of Co-founder 2",
       linkedin: "https://www.linkedin.com/in/conor-o-sullivan-462345b0",
@@ -49,7 +49,7 @@ export type Person = {
     {
       name: "Simon Craig",
       role: "Student Engineer",
-      qualifications: "Analytics • Stability testing",
+      //qualifications: "?",
       bio: "Scale-up and Automation",
       // placeholder reuse
       imageSrc: "/images/team/Nastasia .jpg",
@@ -59,7 +59,7 @@ export type Person = {
     {
       name: "Mikkel CHANGE",
       role: "Student Engineer",
-      qualifications: "Ops • Funding • Customer discovery",
+      //qualifications: "?",
       bio: "Cleanroom operations",
       // placeholder reuse
       imageSrc: "/images/team/Nastasia .jpg",

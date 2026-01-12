@@ -54,7 +54,7 @@ export const homeContent = {
         title: "Pharmaceuticals",
         shortDescription: "Precise drug delivery systems with controlled uniformity",
         fullDescription:
-          "Monodisperse droplet distribution enables high control of dosage with reproducible formulations. Our gentle processing protects sensitive biologics while delivering consistent particle sizes critical for drug delivery and encapsulation applications.",
+          "Completely monodisperse droplets enable exceptional control over dosage, drug release, and formulation reproducibility. Our microfluidic technology enables precise droplet formation suitable for drug delivery, encapsulation, and advanced pharmaceutical development",
         image: "https://placehold.co/600x400/1f7a83/ffffff?text=Pharmaceuticals",
         features: [
           "Uniform droplet size for precise dosing",
@@ -69,15 +69,15 @@ export const homeContent = {
         title: "Cosmetics",
         shortDescription: "Superior texture and stability for beauty products",
         fullDescription:
-          "Achieve exceptional texture stability while protecting active ingredients. Our technology supports cleaner ingredient lists aligned with natural beauty expectations, reducing the need for synthetic stabilizers while maintaining product performance.",
+          "Achieve exceptional texture stability while protecting active ingredients. Our technology enables the creation of emulsions with consistent texture and structural stability—without reliance on aggressive processing or excessive synthetic emulsifiers.",
         image: "https://placehold.co/600x400/1f7a83/ffffff?text=Cosmetics",
         features: [
           "Enhanced texture and product stability",
-          "Protection of active ingredients",
-          "Cleaner formulations with fewer additives",
-          "Natural beauty product compatibility",
+          "Protection of active ingredients, such as vitamins and plant extracts",
+          "Cleaner formulations with fewer additives and alignment with clean beuaty expectations",
+          //"Simpler ingredient lists which align with clean beauty expectations",
         ],
-        caseStudyLink: "#",
+        caseStudyLink: "1",
       },
       {
         id: "food",
@@ -99,13 +99,13 @@ export const homeContent = {
         title: "Chemicals & Materials",
         shortDescription: "Precision particle control for industrial applications",
         fullDescription:
-          "Tightly controlled particle sizes for coatings, lubricants, and adhesives deliver predictable behavior with reduced waste. Our energy-efficient production process ensures consistent quality across industrial applications.",
+          "In industrial chemistry and materials production, control over particle size and distribution plays a critical role in performance and reliability. Our precision emulsification systems enable tightly controlled dispersions and emulsions suitable for coatings, lubricants, adhesives, and other functional materials.",
         image: "https://placehold.co/600x400/1f7a83/ffffff?text=Chemicals",
         features: [
           "Precise particle size control",
-          "Predictable product behavior",
-          "Reduced material waste",
-          "Energy-efficient manufacturing",
+          "Predictable material behavior across operating conditions",
+          "Reduced waste through improved size and quality control",
+          "Energy efficient processing suitable for industrial-scale production",
         ],
         caseStudyLink: "#",
       },
@@ -116,14 +116,14 @@ export const homeContent = {
     problem: {
       title: "Traditional mixing methods fall short",
       description:
-        "Conventional high-pressure or high-shear mixing systems consume excessive energy, generate destructive heat, and require chemical stabilizers. The result? Products low on micronutrients, high on additives, with inconsistent quality and elevated production costs.",
+        "Traditional mixing technologies rely on high pressure and shear to break droplets apart. While effective, this process is inherently uncontrolled, often producing a wide range of droplet sizes and exposing formulations to localized heat and stress. To compensate for this variability at the microstructural level, manufacturers typically rely on higher energy input and more complex stabilizer systems.",
       // TODO: Consider using "Emulsion separation 2.png" or "stock formualtion.jpg" for problem visualization
       image: "https://placehold.co/600x400/dc2626/ffffff?text=Traditional+Methods",
     },
     solution: {
       title: "Microfluidic precision changes everything",
       description:
-        "Our microfluidic technology delivers gentle, controlled emulsification that preserves ingredient integrity while creating naturally stable mixtures. Uniform droplet sizes, significant energy savings, and reduced stabilizer dependency mean superior products with lower environmental impact.",
+        " Our microfluidic technology enables gentle, highly controlled emulsification, producing droplets with exceptionally narrow size distributions. By reducing variability at the structural level, formulations can achieve improved stability with more efficient use of emulsifiers, lower energy input, and reduced thermal stress on sensitive ingredients. Unlike conventional high-pressure homogenization, which produces a broad range of droplet sizes, microfluidic emulsification generates uniform droplets under controlled flow conditions. This tighter size distribution reduces the physical driving forces behind coalescence and ripening, supporting formulation stability through structure rather than excess additives.",
       // TODO: Consider using "droplet distribution 2.png" to show the precision/solution
       image: "https://placehold.co/600x400/1f7a83/ffffff?text=Peak+Technology",
     },

@@ -70,7 +70,7 @@ export default function AboutPage() {
         <Container size="wide">
           <PeopleGrid
             title="Team"
-            subtitle="The core group driving R&D, validation, and partnerships."
+            //subtitle="The core group driving R&D, validation, and partnerships."
             people={team}
           />
         </Container>
@@ -81,7 +81,7 @@ export default function AboutPage() {
         <Container size="wide">
           <PeopleGrid
             title="Advisory board"
-            subtitle="Specialists supporting strategy, science, and scale."
+           //subtitle="Specialists supporting strategy, science, and scale."
             people={advisory}
           />
         </Container>
@@ -92,7 +92,7 @@ export default function AboutPage() {
         <Container size="wide">
           <PeopleGrid
             title="Board of directors"
-            subtitle="Governance and long-term strategic oversight."
+            //subtitle="Governance and long-term strategic oversight."
             people={directors}
           />
         </Container>
