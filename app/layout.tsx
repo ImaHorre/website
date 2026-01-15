@@ -1,8 +1,16 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { Header } from "@/components/layout/Header"
+import { HeaderV1 } from "@/components/layout/HeaderV1"
+import { HeaderV3 } from "@/components/layout/HeaderV3"
 import { Footer } from "@/components/layout/Footer"
+import { DesignProvider, DesignVariant, VersionToggle } from "@/lib/design-context"
+import { DesignToggle } from "@/components/ui/DesignToggle"
+import { StickyCTABar } from "@/components/ui/StickyCTABar"
+import { ToastProvider } from "@/components/ui/Toast"
+import { MainContent } from "@/components/layout/MainContent"
 import "./globals.css"
+import "./globals-v3.css"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -41,18 +49,32 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.className}>
       <body>
-        {/* Skip to content link for accessibility */}
-        <a href="#main-content" className="skip-to-content">
-          Skip to content
-        </a>
+        <ToastProvider>
+          <DesignProvider>
+              {/* Skip to content link for accessibility */}
+              <a href="#main-content" className="skip-to-content">
+                Skip to content
+              </a>
 
-        <Header />
+              <DesignVariant
+                current={<HeaderV1 />}
+                v2={<Header />}
+                v3={<HeaderV3 />}
+              />
 
-        <main id="main-content" className="pt-20">
-          {children}
-        </main>
+              <MainContent>
+                {children}
+              </MainContent>
 
-        <Footer />
+              <Footer />
+
+              {/* Version toggle for testing V1/V2/V3 */}
+              <VersionToggle />
+
+              {/* Sticky CTA for conversion */}
+              <StickyCTABar />
+            </DesignProvider>
+        </ToastProvider>
       </body>
     </html>
   )

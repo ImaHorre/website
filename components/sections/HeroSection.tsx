@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
@@ -199,7 +199,7 @@ const washOpacity = isPlaying
     <section
       className={cn(
         "relative w-full overflow-hidden",
-        "min-h-[600px] lg:min-h-[700px] flex items-center",
+        "min-h-[100vh] flex items-center justify-center",
         "bg-gradient-to-br from-brand-primary-50 via-white to-brand-secondary-50"
       )}
       onMouseEnter={() => setIsActive(true)}
@@ -245,7 +245,7 @@ const washOpacity = isPlaying
 
       {/* Content */}
       <Container className="relative z-20 w-full">
-        <div className="max-w-4xl mx-auto text-center py-20 lg:py-32">
+        <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-neutral-900 mb-6 leading-tight">
             {headline}
           </h1>

@@ -1,9 +1,16 @@
 import { Zap, Droplets, Shield, TrendingDown } from "lucide-react"
 import { HeroSection } from "@/components/sections/HeroSection"
+import HeroSectionV2New from "@/components/sections/HeroSectionV2New"
+import HeroSectionV3 from "@/components/sections/HeroSectionV3"
 import { CredibilityRow } from "@/components/sections/CredibilityRow"
 import { ApplicationsInteractiveRows } from "@/components/sections/ApplicationsInteractiveRows"
+import { ApplicationsV3 } from "@/components/sections/ApplicationsV3"
 import { ProblemSolutionSection } from "@/components/sections/ProblemSolutionSection"
 import { FeatureList } from "@/components/sections/FeatureList"
+import { FeatureListV2 } from "@/components/sections/FeatureListV2"
+import { NewsletterSignup } from "@/components/sections/NewsletterSignup"
+import { NewsletterSignupV3 } from "@/components/sections/NewsletterSignupV3"
+import { DesignVariant } from "@/lib/design-context"
 import { homeContent } from "@/content/home"
 
 export default function Home() {
@@ -32,23 +39,58 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <HeroSection {...homeContent.hero} />
+      {/* Hero Section - Switch between versions */}
+      <DesignVariant
+        current={<HeroSection {...homeContent.hero} />}
+        v2={<HeroSectionV2New />}
+        v3={<HeroSectionV3 />}
+      />
 
       {/* Credibility Row - Partner Logos */}
-      <CredibilityRow {...homeContent.credibility} />
+      <DesignVariant
+        current={<CredibilityRow {...homeContent.credibility} />}
+        v2={<CredibilityRow {...homeContent.credibility} />}
+        v3={null}
+      />
 
-      {/* Applications & Markets - Interactive Expandable Rows */}
-      <ApplicationsInteractiveRows {...homeContent.applications} />
+      {/* Applications & Markets */}
+      <DesignVariant
+        current={<ApplicationsInteractiveRows {...homeContent.applications} />}
+        v2={<ApplicationsInteractiveRows {...homeContent.applications} />}
+        v3={<ApplicationsV3 {...homeContent.applications} />}
+      />
 
       {/* Problem/Solution Comparison */}
-      <ProblemSolutionSection {...homeContent.problemSolution} />
+      <DesignVariant
+        current={<ProblemSolutionSection {...homeContent.problemSolution} />}
+        v2={<ProblemSolutionSection {...homeContent.problemSolution} />}
+        v3={null}
+      />
 
-      {/* Key Features */}
-      <FeatureList
-        title={featuresWithIcons.title}
-        description={featuresWithIcons.description}
-        features={featuresWithIcons.items}
+      {/* Key Features - Switch between versions */}
+      <DesignVariant
+        current={
+          <FeatureList
+            title={featuresWithIcons.title}
+            description={featuresWithIcons.description}
+            features={featuresWithIcons.items}
+          />
+        }
+        v2={
+          <FeatureListV2
+            title={featuresWithIcons.title}
+            description={featuresWithIcons.description}
+            features={featuresWithIcons.items}
+          />
+        }
+        v3={null}
+      />
+
+      {/* Newsletter Signup */}
+      <DesignVariant
+        current={<NewsletterSignup />}
+        v2={<NewsletterSignup />}
+        v3={<div className="section-padding"><div className="container-narrow"><NewsletterSignupV3 /></div></div>}
       />
     </div>
   )
