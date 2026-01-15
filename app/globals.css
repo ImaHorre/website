@@ -96,3 +96,171 @@
     text-wrap: balance;
   }
 }
+
+@layer components {
+  /* Enhanced Card Styling System */
+  .card-elevated {
+    @apply bg-white rounded-xl border border-brand-neutral-200 shadow-sm
+           hover:shadow-xl hover:border-brand-primary-200
+           transition-all duration-300;
+  }
+
+  .card-gradient-border {
+    @apply relative bg-white rounded-xl overflow-hidden;
+  }
+
+  .card-gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl p-[1px] bg-gradient-to-br from-brand-primary-500 to-brand-secondary-500;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: exclude;
+    mask-composite: exclude;
+  }
+
+  .card-hover-lift {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl;
+  }
+
+  .card-hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+
+  .card-glow {
+    @apply relative;
+    filter: drop-shadow(0 0 0 transparent);
+    transition: filter 300ms ease;
+  }
+
+  .card-glow:hover {
+    filter: drop-shadow(0 8px 32px rgba(31, 122, 131, 0.2));
+  }
+
+  /* Button Enhancements */
+  .btn-shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-shimmer::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent
+           -translate-x-full transition-transform duration-1000;
+  }
+
+  .btn-shimmer:hover::before {
+    @apply translate-x-full;
+  }
+
+  /* Section Background Patterns */
+  .section-dotted {
+    background-image: radial-gradient(circle at 1px 1px, rgba(31, 122, 131, 0.15) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  .section-grid {
+    background-image:
+      linear-gradient(rgba(31, 122, 131, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(31, 122, 131, 0.1) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Animation Utilities */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes pulse-subtle {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes slide-in-bottom {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulse-subtle 3s ease-in-out infinite;
+  }
+
+  .animate-slide-in {
+    animation: slide-in-bottom 0.5s ease-out;
+  }
+
+  /* Glass morphism utilities */
+  .glass {
+    @apply backdrop-blur-sm bg-white/80 border border-white/20;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-sm bg-black/20 border border-white/10;
+  }
+
+  /* Gradient text utilities */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-brand-primary-600 to-brand-secondary-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-animate {
+    @apply bg-gradient-to-r from-brand-primary-600 via-brand-secondary-600 to-brand-primary-600
+           bg-clip-text text-transparent animate-gradient-shift;
+    background-size: 200% 100%;
+  }
+
+  /* Icon enhancement utilities */
+  .icon-float {
+    @apply transition-transform duration-300 hover:scale-110 hover:-translate-y-1;
+  }
+
+  .icon-spin-hover:hover {
+    @apply animate-spin;
+  }
+
+  /* Enhanced focus states */
+  .focus-brand {
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-primary-500 focus:ring-offset-2;
+  }
+
+  /* Layout helpers */
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+
+  /* Typography scale enhancements */
+  .text-display {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+
+  .text-hero {
+    @apply text-5xl sm:text-6xl lg:text-7xl font-bold leading-none;
+  }
+
+  .text-section-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold;
+  }
+}

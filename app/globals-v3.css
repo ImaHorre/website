@@ -1,0 +1,273 @@
+/* V3-Specific Styles - IBM Plex Sans & Technical Design System */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* V3 CSS Variables - Scoped to avoid affecting V1/V2 */
+.design-v3 {
+  /* V3 Design System Variables */
+  --v3-container-padding: 1.5rem;
+  --v3-section-spacing: 7.5rem;  /* 120px - generous */
+  --v3-block-spacing: 5rem;      /* 80px */
+  --v3-element-spacing: 2.5rem;  /* 40px */
+
+  /* Typography - V3 Scale */
+  --v3-font-body: 1.0625rem;     /* 17px */
+  --v3-font-small: 0.9375rem;    /* 15px */
+  --v3-font-caption: 0.875rem;   /* 14px */
+  --v3-font-mono: 0.9375rem;     /* 15px */
+
+  --v3-leading-body: 1.65;       /* Generous for technical reading */
+  --v3-leading-heading: 1.25;
+  --v3-leading-tight: 1.2;
+
+  /* V3 Neutral Color System */
+  --v3-neutral-50: #fafafa;
+  --v3-neutral-100: #f5f5f5;
+  --v3-neutral-200: #e5e5e5;
+  --v3-neutral-300: #d4d4d4;
+  --v3-neutral-400: #a3a3a3;
+  --v3-neutral-500: #737373;
+  --v3-neutral-600: #525252;
+  --v3-neutral-700: #404040;
+  --v3-neutral-800: #262626;
+  --v3-neutral-900: #171717;
+
+  /* Single accent color */
+  --v3-primary: #0066CC;
+  --v3-primary-dark: #004B99;
+}
+
+/* V3 Typography System */
+.design-v3 {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--v3-font-body);
+  line-height: var(--v3-leading-body);
+  color: var(--v3-neutral-600);
+}
+
+.design-v3 h1, .design-v3 h2, .design-v3 h3, .design-v3 h4, .design-v3 h5, .design-v3 h6 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--v3-neutral-800);
+  font-weight: 500;  /* Medium, not bold */
+  line-height: var(--v3-leading-heading);
+  letter-spacing: -0.01em;
+}
+
+.design-v3 h1 {
+  font-size: 3.5rem;     /* 56px max */
+  font-weight: 400;      /* Light for hero */
+  letter-spacing: -0.02em;
+}
+
+.design-v3 h2 {
+  font-size: 2.625rem;   /* 42px */
+}
+
+.design-v3 h3 {
+  font-size: 2rem;       /* 32px */
+}
+
+.design-v3 h4 {
+  font-size: 1.5rem;     /* 24px */
+}
+
+.design-v3 h5 {
+  font-size: 1.25rem;    /* 20px */
+}
+
+.design-v3 h6 {
+  font-size: 1.125rem;   /* 18px */
+}
+
+/* V3 Body text */
+.design-v3 p {
+  font-size: var(--v3-font-body);
+  line-height: var(--v3-leading-body);
+  color: var(--v3-neutral-600);
+  margin-bottom: 1.5rem;
+  max-width: 70ch; /* Reading measure */
+}
+
+/* V3 Links - simple underline */
+.design-v3 a {
+  color: var(--v3-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--v3-primary);
+  transition: opacity 180ms ease-out;
+}
+
+.design-v3 a:hover {
+  opacity: 0.8;
+}
+
+/* V3 Monospace for technical content */
+.design-v3 .mono, .design-v3 code, .design-v3 pre {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: var(--v3-font-mono);
+}
+
+/* V3 Lists */
+.design-v3 ul, .design-v3 ol {
+  margin-bottom: 1.5rem;
+}
+
+.design-v3 li {
+  margin-bottom: 0.75rem;
+  line-height: var(--v3-leading-body);
+}
+
+/* V3 Tables */
+.design-v3 table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--v3-font-small);
+  margin-bottom: 2rem;
+}
+
+.design-v3 th {
+  text-align: left;
+  font-weight: 500;
+  padding: 1rem;
+  border-bottom: 2px solid var(--v3-neutral-800);
+  background: var(--v3-neutral-50);
+}
+
+.design-v3 td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--v3-neutral-200);
+}
+
+/* V3 Component System - Minimal & Functional */
+
+/* Simple bordered sections */
+.design-v3 .section-border {
+  border-top: 1px solid var(--v3-neutral-200);
+  padding-top: var(--v3-section-spacing);
+}
+
+/* Content containers */
+.design-v3 .container-narrow {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .design-v3 .container-narrow {
+    padding: 0 2rem;
+  }
+}
+
+.design-v3 .container-wide {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .design-v3 .container-wide {
+    padding: 0 2rem;
+  }
+}
+
+.design-v3 .section-padding {
+  padding-top: var(--v3-section-spacing);
+  padding-bottom: var(--v3-section-spacing);
+}
+
+@media (min-width: 1024px) {
+  .design-v3 {
+    --v3-container-padding: 3rem;
+    --v3-section-spacing: 10rem;   /* 160px */
+  }
+}
+
+/* Simple content blocks */
+.design-v3 .content-block {
+  margin-bottom: var(--v3-block-spacing);
+}
+
+.design-v3 .content-block:last-child {
+  margin-bottom: 0;
+}
+
+/* Technical specification blocks */
+.design-v3 .spec-block {
+  background: var(--v3-neutral-50);
+  border: 1px solid var(--v3-neutral-200);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.design-v3 .spec-block h3 {
+  font-size: var(--v3-font-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--v3-neutral-700);
+  margin-bottom: 1rem;
+}
+
+/* Simple buttons - no effects */
+.design-v3 .btn-simple {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--v3-font-body);
+  color: var(--v3-primary);
+  border: 1px solid var(--v3-primary);
+  text-decoration: none;
+  transition: background-color 180ms ease-out;
+}
+
+.design-v3 .btn-simple:hover {
+  background-color: var(--v3-primary);
+  color: white;
+  opacity: 1;
+  border-color: var(--v3-primary);
+}
+
+/* Text link - just underline */
+.design-v3 .link-simple {
+  color: var(--v3-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--v3-primary);
+}
+
+/* Grid layouts */
+.design-v3 .grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.design-v3 .grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .design-v3 .grid-2col,
+  .design-v3 .grid-3col {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* V3 Typography Utilities */
+.design-v3 .text-technical {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: var(--v3-font-mono);
+  color: var(--v3-neutral-700);
+}
+
+.design-v3 .text-caption {
+  font-size: var(--v3-font-caption);
+  color: var(--v3-neutral-500);
+  line-height: 1.4;
+}
+
+.design-v3 .text-large {
+  font-size: 1.25rem;
+  line-height: var(--v3-leading-body);
+}
