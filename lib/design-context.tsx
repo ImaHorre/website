@@ -2,12 +2,13 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react'
 
-type DesignVersion = 'current' | 'v2' | 'v3'
+type DesignVersion = 'current' | 'v2' | 'v21' | 'v3'
 
 interface DesignContextType {
   version: DesignVersion
   setVersion: (version: DesignVersion) => void
   isV2: boolean
+  isV21: boolean
   isV3: boolean
   isCurrent: boolean
 }
@@ -23,6 +24,7 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
       setVersion,
       isCurrent: version === 'current',
       isV2: version === 'v2',
+      isV21: version === 'v21',
       isV3: version === 'v3'
     }}>
       {/* Apply V3-specific CSS class when V3 is active */}
@@ -45,15 +47,18 @@ export function useDesign() {
 export function DesignVariant({
   current,
   v2,
+  v21,
   v3
 }: {
   current: React.ReactNode
   v2?: React.ReactNode
+  v21?: React.ReactNode
   v3?: React.ReactNode
 }) {
   const { version } = useDesign()
 
   if (version === 'v3' && v3) return <>{v3}</>
+  if (version === 'v21' && v21) return <>{v21}</>
   if (version === 'v2' && v2) return <>{v2}</>
   return <>{current}</>
 }
@@ -78,7 +83,7 @@ export function VersionToggle() {
     }}>
       <div style={{ marginBottom: '8px', fontWeight: '600' }}>Design Version:</div>
       <div style={{ display: 'flex', gap: '8px' }}>
-        {(['current', 'v2', 'v3'] as DesignVersion[]).map((v) => (
+        {(['current', 'v2', 'v21', 'v3'] as DesignVersion[]).map((v) => (
           <button
             key={v}
             onClick={() => setVersion(v)}
@@ -92,7 +97,7 @@ export function VersionToggle() {
               fontSize: '12px'
             }}
           >
-            {v === 'current' ? 'V1' : v.toUpperCase()}
+            {v === 'current' ? 'V1' : v === 'v21' ? 'V2.1' : v.toUpperCase()}
           </button>
         ))}
       </div>

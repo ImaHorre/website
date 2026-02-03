@@ -4,7 +4,7 @@ import { useDesign } from '@/lib/design-context'
 import { Palette, Eye } from 'lucide-react'
 
 export function DesignToggle() {
-  const { version, setVersion, isV2 } = useDesign()
+  const { version, setVersion, isV2, isV21 } = useDesign()
 
   return (
     <div className="fixed bottom-4 left-4 z-50 bg-white rounded-lg shadow-lg border border-gray-200 p-3">
@@ -13,11 +13,11 @@ export function DesignToggle() {
         <span className="text-sm font-medium text-gray-700">Design Version</span>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex gap-2 flex-wrap">
         <button
           onClick={() => setVersion('current')}
           className={`px-3 py-2 rounded text-sm font-medium transition-colors ${
-            !isV2
+            version === 'current'
               ? 'bg-blue-500 text-white'
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           }`}
@@ -32,7 +32,17 @@ export function DesignToggle() {
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           }`}
         >
-          V2 Design
+          V2
+        </button>
+        <button
+          onClick={() => setVersion('v21')}
+          className={`px-3 py-2 rounded text-sm font-medium transition-colors ${
+            isV21
+              ? 'bg-green-500 text-white'
+              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          }`}
+        >
+          V2.1
         </button>
       </div>
 

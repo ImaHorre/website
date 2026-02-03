@@ -1,6 +1,7 @@
 import { Zap, Droplets, Shield, TrendingDown } from "lucide-react"
 import { HeroSection } from "@/components/sections/HeroSection"
 import HeroSectionV2New from "@/components/sections/HeroSectionV2New"
+import HeroSectionV21 from "@/components/sections/HeroSectionV21"
 import HeroSectionV3 from "@/components/sections/HeroSectionV3"
 import { CredibilityRow } from "@/components/sections/CredibilityRow"
 import { ApplicationsInteractiveRows } from "@/components/sections/ApplicationsInteractiveRows"
@@ -43,6 +44,7 @@ export default function Home() {
       <DesignVariant
         current={<HeroSection {...homeContent.hero} />}
         v2={<HeroSectionV2New />}
+        v21={<HeroSectionV21 />}
         v3={<HeroSectionV3 />}
       />
 
@@ -50,6 +52,7 @@ export default function Home() {
       <DesignVariant
         current={<CredibilityRow {...homeContent.credibility} />}
         v2={<CredibilityRow {...homeContent.credibility} />}
+        v21={<CredibilityRow {...homeContent.credibility} />}
         v3={null}
       />
 
@@ -57,6 +60,7 @@ export default function Home() {
       <DesignVariant
         current={<ApplicationsInteractiveRows {...homeContent.applications} />}
         v2={<ApplicationsInteractiveRows {...homeContent.applications} />}
+        v21={<ApplicationsInteractiveRows {...homeContent.applications} />}
         v3={<ApplicationsV3 {...homeContent.applications} />}
       />
 
@@ -64,6 +68,7 @@ export default function Home() {
       <DesignVariant
         current={<ProblemSolutionSection {...homeContent.problemSolution} />}
         v2={<ProblemSolutionSection {...homeContent.problemSolution} />}
+        v21={<ProblemSolutionSection {...homeContent.problemSolution} />}
         v3={null}
       />
 
@@ -83,6 +88,13 @@ export default function Home() {
             features={featuresWithIcons.items}
           />
         }
+        v21={
+          <FeatureListV2
+            title={featuresWithIcons.title}
+            description={featuresWithIcons.description}
+            features={featuresWithIcons.items}
+          />
+        }
         v3={null}
       />
 
@@ -90,6 +102,7 @@ export default function Home() {
       <DesignVariant
         current={<NewsletterSignup />}
         v2={<NewsletterSignup />}
+        v21={<NewsletterSignup />}
         v3={<div className="section-padding"><div className="container-narrow"><NewsletterSignupV3 /></div></div>}
       />
     </div>
