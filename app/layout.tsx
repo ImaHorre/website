@@ -1,16 +1,12 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import { Header } from "@/components/layout/Header"
-import { HeaderV1 } from "@/components/layout/HeaderV1"
-import { HeaderV3 } from "@/components/layout/HeaderV3"
 import { Footer } from "@/components/layout/Footer"
-import { DesignProvider, DesignVariant, VersionToggle } from "@/lib/design-context"
-import { DesignToggle } from "@/components/ui/DesignToggle"
+import { DesignProvider } from "@/lib/design-context"
 import { StickyCTABar } from "@/components/ui/StickyCTABar"
 import { ToastProvider } from "@/components/ui/Toast"
 import { MainContent } from "@/components/layout/MainContent"
 import "./globals.css"
-import "./globals-v3.css"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -51,29 +47,22 @@ export default function RootLayout({
       <body>
         <ToastProvider>
           <DesignProvider>
-              {/* Skip to content link for accessibility */}
-              <a href="#main-content" className="skip-to-content">
-                Skip to content
-              </a>
+            {/* Skip to content link for accessibility */}
+            <a href="#main-content" className="skip-to-content">
+              Skip to content
+            </a>
 
-              <DesignVariant
-                current={<HeaderV1 />}
-                v2={<Header />}
-                v3={<HeaderV3 />}
-              />
+            <Header />
 
-              <MainContent>
-                {children}
-              </MainContent>
+            <MainContent>
+              {children}
+            </MainContent>
 
-              <Footer />
+            <Footer />
 
-              {/* Version toggle for testing V1/V2/V3 */}
-              <VersionToggle />
-
-              {/* Sticky CTA for conversion */}
-              <StickyCTABar />
-            </DesignProvider>
+            {/* Sticky CTA for conversion */}
+            <StickyCTABar />
+          </DesignProvider>
         </ToastProvider>
       </body>
     </html>

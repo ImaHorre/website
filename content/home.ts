@@ -11,32 +11,15 @@ export const homeContent = {
   },
 
   credibility: {
-    title: "Trusted by industry leaders",
-    // TODO: Replace placeholder partner logos with actual client logos once available
+    title: "In collaboration with",
     logos: [
       {
-        name: "Partner 1",
-        imageUrl: "https://placehold.co/120x60/e5e5e5/666?text=Partner+1",
+        name: "DTU - Technical University of Denmark",
+        imageUrl: "https://placehold.co/160x60/e5e5e5/111?text=DTU",
       },
       {
-        name: "Partner 2",
-        imageUrl: "https://placehold.co/120x60/e5e5e5/666?text=Partner+2",
-      },
-      {
-        name: "Partner 3",
-        imageUrl: "https://placehold.co/120x60/e5e5e5/666?text=Partner+3",
-      },
-      {
-        name: "Partner 4",
-        imageUrl: "https://placehold.co/120x60/e5e5e5/666?text=Partner+4",
-      },
-      {
-        name: "Partner 5",
-        imageUrl: "https://placehold.co/120x60/e5e5e5/666?text=Partner+5",
-      },
-      {
-        name: "Partner 6",
-        imageUrl: "https://placehold.co/120x60/e5e5e5/666?text=Partner+6",
+        name: "Danish Tech Challenge",
+        imageUrl: "https://placehold.co/200x60/e5e5e5/111?text=Danish+Tech+Challenge",
       },
     ],
   },

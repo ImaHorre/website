@@ -452,11 +452,11 @@ export function MultiStepContactForm({
                   }`}
                 >
                   <option value="">Select Throughput</option>
-                  <option value="lab">Lab Scale (< 10 L/day)</option>
+                  <option value="lab">Lab Scale (&lt; 10 L/day)</option>
                   <option value="pilot">Pilot Scale (10-100 L/day)</option>
                   <option value="small">Small Production (100-1,000 L/day)</option>
                   <option value="medium">Medium Production (1,000-10,000 L/day)</option>
-                  <option value="large">Large Production (> 10,000 L/day)</option>
+                  <option value="large">Large Production (&gt; 10,000 L/day)</option>
                 </select>
                 {errors.throughputRequirement && <p className="text-red-500 text-sm mt-1">{errors.throughputRequirement}</p>}
               </div>
@@ -505,7 +505,7 @@ export function MultiStepContactForm({
                   }`}
                 >
                   <option value="">Select Timeline</option>
-                  <option value="immediate">Immediate (< 1 month)</option>
+                  <option value="immediate">Immediate (&lt; 1 month)</option>
                   <option value="short">Short-term (1-3 months)</option>
                   <option value="medium">Medium-term (3-6 months)</option>
                   <option value="long">Long-term (6+ months)</option>

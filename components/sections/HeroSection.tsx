@@ -1,20 +1,14 @@
 "use client";
 
+import { useRef, useEffect, useState } from "react"
 import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
+import { Button } from "@/components/ui/Button"
 import { Container } from "@/components/layout/Container"
-import { cn } from "@/lib/utils"
-
-interface HeroSectionProps {
-  headline: string
-  subheadline: string
-  primaryCta: { label: string; href: string }
-  secondaryCta?: { label: string; href: string }
-  hasDropletAnimation?: boolean
-}
+import { ArrowRight, Play } from "lucide-react"
+import { motion } from "framer-motion"
 
 /* =========================================================
-   HERO BACKGROUND VIDEO – EASY TUNING
+   HERO BACKGROUND VIDEO CONFIGURATION
    ========================================================= */
 const HERO_BG = {
   // Asset
@@ -34,44 +28,38 @@ const HERO_BG = {
   preload: "metadata" as const, // "metadata" | "auto" | "none"
 
   // Visual styling (applied to the video element)
-  scale: 1.03,
-  grayscale: 0.35, // 0..1
-  blurPx: 1, // 0..3
-  baseOpacity: 0.85, // 0..1
+  scale: 1.05,
+  grayscale: 0.25,
+  blurPx: 0.5,
+  baseOpacity: 0.70,
 
   // Readability wash (overlay)
-  washWhenPaused: 0.52, // stronger = calmer when frozen
-  washWhenPlaying: 0.40, // lighter = more video visible when moving
-  washFadeMs: 200,
+  washWhenPaused: 0.65,
+  washWhenPlaying: 0.45,
+  washFadeMs: 250,
 
-   // Visuals when PAUSED (still frame)
-   paused: {
-    contrast: 1.15,   // 1 = normal, 1.1–1.25 works well
-    saturate: 1,   // subtle pop
-    blurPx: 0,      // slightly sharper than playing
-    wash: 0.4,
-    edgeShadow: true       // LESS wash so image pops
+  // Visuals when PAUSED (still frame)
+  paused: {
+    contrast: 1.10,
+    saturate: 1.05,
+    blurPx: 0,
+    wash: 0.5,
+    edgeShadow: true
   },
 
   // Visuals when PLAYING (motion background)
   playing: {
-    contrast: 1,
-    saturate: 1,
-    blurPx: 1,
-    wash: 0.40,       // your current value
+    contrast: 1.05,
+    saturate: 1.02,
+    blurPx: 0.5,
+    wash: 0.45,
   },
 }
 
-export function HeroSection({
-  headline,
-  subheadline,
-  primaryCta,
-  secondaryCta,
-  hasDropletAnimation = false,
-}: HeroSectionProps) {
+export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [isActive, setIsActive] = useState(false) // hover/focus active
-  const [isPlaying, setIsPlaying] = useState(false) // actual playing state
+  const [isCircleHovered, setIsCircleHovered] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(false)
 
   // Helper: safe play/pause + state
   const playVideo = async () => {
@@ -79,14 +67,12 @@ export function HeroSection({
     if (!v) return
     try {
       v.playbackRate = HERO_BG.playbackRate
-      // Some browsers need a second assignment
       requestAnimationFrame(() => {
         if (videoRef.current) videoRef.current.playbackRate = HERO_BG.playbackRate
       })
       await v.play()
       setIsPlaying(true)
     } catch {
-      // autoplay/tap restrictions can still block; ignore quietly
       setIsPlaying(false)
     }
   }
@@ -98,18 +84,14 @@ export function HeroSection({
     setIsPlaying(false)
   }
 
-  // Ensure the video shows a "still" at rest:
-  // - keep it paused by default
-  // - nudge loading so the first frame is available
+  // Ensure the video shows a "still" at rest
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
 
-    // Start paused -> still
     v.pause()
     setIsPlaying(false)
 
-    // Respect reduced motion: keep paused always
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     if (mq.matches) {
       v.pause()
@@ -117,8 +99,6 @@ export function HeroSection({
     }
 
     const onLoadedData = () => {
-      // When data is loaded, the first frame can render
-      // Keep it paused so it behaves like a still.
       v.playbackRate = HERO_BG.playbackRate
       v.pause()
       setIsPlaying(false)
@@ -131,7 +111,7 @@ export function HeroSection({
     }
   }, [])
 
-  // Desktop hover/focus behavior: play on enter, pause on leave
+  // Circle hover behavior: play when hovering circle, pause when leaving
   useEffect(() => {
     if (!HERO_BG.playOnHover) return
 
@@ -144,20 +124,18 @@ export function HeroSection({
       return
     }
 
-    if (isActive) {
+    if (isCircleHovered) {
       playVideo()
     } else if (HERO_BG.pauseOnLeave) {
-      pauseVideo() // freezes current frame
+      pauseVideo()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isActive])
+  }, [isCircleHovered])
 
   // Touch: tap toggles play/pause
   const handlePointerDown = () => {
     if (!HERO_BG.tapToToggleOnTouch) return
 
-    // Heuristic: only toggle on touch pointers
-    // (mouse will still use hover)
     // @ts-ignore - PointerEvent exists in browsers
     const lastPointerType = (window as any).__lastPointerType
     if (lastPointerType !== "touch") return
@@ -175,44 +153,31 @@ export function HeroSection({
     return () => window.removeEventListener("pointerdown", onPointerDown)
   }, [])
 
-const visualState = isPlaying ? HERO_BG.playing : HERO_BG.paused
+  const visualState = isPlaying ? HERO_BG.playing : HERO_BG.paused
 
-const mediaStyle: React.CSSProperties = {
-  transform: `scale(${HERO_BG.scale})`,
-  opacity: HERO_BG.baseOpacity,
-  filter: `
-    grayscale(${HERO_BG.grayscale})
-    blur(${visualState.blurPx}px)
-    contrast(${visualState.contrast})
-    saturate(${visualState.saturate})
-  `,
-  transition: "filter 250ms ease, opacity 250ms ease",
-}
+  const mediaStyle: React.CSSProperties = {
+    transform: `scale(${HERO_BG.scale})`,
+    opacity: HERO_BG.baseOpacity,
+    filter: `
+      grayscale(${HERO_BG.grayscale})
+      blur(${visualState.blurPx}px)
+      contrast(${visualState.contrast})
+      saturate(${visualState.saturate})
+    `,
+    transition: "filter 250ms ease, opacity 250ms ease",
+  }
 
-
-const washOpacity = isPlaying
-  ? visualState.wash
-  : visualState.wash
-
+  const washOpacity = visualState.wash
 
   return (
     <section
-      className={cn(
-        "relative w-full overflow-hidden",
-        "min-h-[100vh] flex items-center justify-center",
-        "bg-gradient-to-br from-brand-primary-50 via-white to-brand-secondary-50"
-      )}
-      onMouseEnter={() => setIsActive(true)}
-      onMouseLeave={() => setIsActive(false)}
-      onFocus={() => setIsActive(true)}
-      onBlur={() => setIsActive(false)}
-      onPointerDown={handlePointerDown}
+      className="relative min-h-screen flex items-center bg-brand-primary-50"
     >
       {/* Background video: paused = still, playing = motion */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <video
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover min-h-full min-w-full"
           style={mediaStyle}
           muted
           loop={HERO_BG.loop}
@@ -225,7 +190,7 @@ const washOpacity = isPlaying
 
         {/* Readability wash overlay */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none w-full h-full"
           style={{
             backgroundColor: `rgba(255,255,255,${washOpacity})`,
             transition: `background-color ${HERO_BG.washFadeMs}ms ease`,
@@ -234,58 +199,142 @@ const washOpacity = isPlaying
         />
       </div>
 
-      {/* Background decoration blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-brand-primary-100 rounded-full blur-3xl opacity-30" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 bg-brand-secondary-100 rounded-full blur-3xl opacity-20" />
+      {/* Interactive circle zone - hover to play video (hidden below lg breakpoint) */}
+      <div
+        className="hidden lg:flex absolute left-16 bottom-24 px-6 py-4 rounded-2xl cursor-pointer items-center justify-center bg-white/15 backdrop-blur-lg hover:bg-white/25 shadow-[0_18px_45px_rgba(15,23,42,0.35)] ring-1 ring-white/40 hover:ring-white/60 transition-all z-20"
+        onMouseEnter={() => setIsCircleHovered(true)}
+        onMouseLeave={() => setIsCircleHovered(false)}
+        onPointerDown={handlePointerDown}
+      >
+        <Play className={`w-16 h-16 text-brand-primary-600 transition-transform ${isCircleHovered ? 'scale-110' : ''}`} />
       </div>
 
-      {/* Optional droplet animation hook */}
-      {hasDropletAnimation && <div className="absolute inset-0 pointer-events-none" />}
-
-      {/* Content */}
-      <Container className="relative z-20 w-full">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-neutral-900 mb-6 leading-tight">
-            {headline}
-          </h1>
-
-          <p className="text-lg md:text-xl lg:text-2xl text-brand-neutral-700 mb-10 leading-relaxed max-w-3xl mx-auto">
-            {subheadline}
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link
-              href={primaryCta.href}
-              className={cn(
-                "inline-flex items-center justify-center",
-                "px-8 py-4 text-lg font-semibold",
-                "bg-brand-primary-500 text-white rounded-lg",
-                "hover:bg-brand-primary-600 hover:scale-105",
-                "transition-all duration-200",
-                "shadow-lg hover:shadow-xl",
-                "focus:outline-none focus:ring-2 focus:ring-brand-primary-500 focus:ring-offset-2"
-              )}
+      <Container className="relative z-10">
+        <div className="flex items-center justify-center min-h-screen">
+          {/* Translucent background box around all content */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="bg-white/20 backdrop-blur-md rounded-3xl p-8 md:p-12 lg:p-16 shadow-2xl border border-white/30"
+          >
+            {/* Centered Content */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+              className="text-center max-w-5xl mx-auto"
             >
-              {primaryCta.label}
-            </Link>
-
-            {secondaryCta && (
-              <Link
-                href={secondaryCta.href}
-                className={cn(
-                  "inline-flex items-center justify-center",
-                  "px-8 py-4 text-lg font-semibold",
-                  "bg-white text-brand-primary-600 rounded-lg border-2 border-brand-primary-500",
-                  "hover:bg-brand-primary-50 hover:scale-105",
-                  "transition-all duration-200",
-                  "focus:outline-none focus:ring-2 focus:ring-brand-primary-500 focus:ring-offset-2"
-                )}
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+                className="text-6xl lg:text-7xl font-bold leading-none tracking-tight mb-6"
               >
-                {secondaryCta.label}
-              </Link>
-            )}
-          </div>
+                <span className="text-brand-neutral-900">Precision</span>
+                <br />
+                <span className="text-brand-primary-600">
+                  Mixing
+                </span>
+                <br />
+                <span className="text-brand-neutral-900">at Scale</span>
+              </motion.h1>
+
+              {/* Subheading */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+                className="text-2xl font-semibold text-brand-neutral-800 mb-4 max-w-3xl mx-auto"
+              >
+                Transform your production processes with our scalable microfluidic droplet platform.
+              </motion.p>
+
+              {/* Body copy */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.65 }}
+                className="text-lg text-brand-neutral-600 leading-relaxed mb-8 max-w-3xl mx-auto"
+              >
+                [Placeholder: Still discovering applications - edit this copy later]
+              </motion.p>
+
+              {/* CTA Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.7 }}
+                className="flex flex-col sm:flex-row gap-4 mb-12 justify-center"
+              >
+                <Link href="/contact">
+                  <Button
+                    size="lg"
+                    className="group relative overflow-hidden bg-brand-primary-500 hover:bg-brand-primary-600 text-white shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                  >
+                    <span className="relative z-10 flex items-center gap-2">
+                      Schedule Consultation
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </Button>
+                </Link>
+
+                <Link href="/how-it-works">
+                  <Button
+                    variant="secondary"
+                    size="lg"
+                    className="group relative overflow-hidden bg-white hover:bg-brand-primary-50 text-brand-primary-600 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border-none"
+                  >
+                    <span className="relative z-10">
+                      How It Works
+                    </span>
+                  </Button>
+                </Link>
+              </motion.div>
+
+              {/* Live Metrics Strip */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.8 }}
+                className="grid grid-cols-3 gap-6 p-6 bg-white/80 backdrop-blur-sm rounded-2xl border border-brand-neutral-200 shadow-lg max-w-2xl mx-auto"
+              >
+                <div className="text-center flex flex-col justify-between h-full">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 1.0 }}
+                    className="text-3xl font-bold text-brand-primary-600 mb-1"
+                  >
+                    95%
+                  </motion.div>
+                  <div className="text-sm text-brand-neutral-600">Monodispersity</div>
+                </div>
+                <div className="text-center flex flex-col justify-between h-full border-l border-brand-neutral-200">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 1.1 }}
+                    className="text-xl font-bold text-brand-primary-600 mt-1 mb-1"
+                  >
+                    mL/min → L/hr
+                  </motion.div>
+                  <div className="text-sm text-brand-neutral-600">Scale Flexibility</div>
+                </div>
+                <div className="text-center flex flex-col justify-between h-full border-l border-brand-neutral-200">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5, delay: 1.2 }}
+                    className="text-3xl font-bold text-brand-primary-600 mb-1"
+                  >
+                    1-100μm
+                  </motion.div>
+                  <div className="text-sm text-brand-neutral-600">Size Range</div>
+                </div>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
       </Container>
     </section>
