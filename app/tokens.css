@@ -1,0 +1,89 @@
+/* Hallmark · theme: console (paper colourway) · brand: Peak teal #1f7a83 kept as the one accent · genre: modern-minimal */
+/* Every colour and font in the site goes through these tokens. Do not write literal colours in components. */
+
+:root {
+  /* Paper: three steps of a cool near-white, so panels read as cut from one surface */
+  --color-paper: oklch(98.6% 0.004 210);
+  --color-paper-2: oklch(96.6% 0.006 210);
+  --color-paper-3: oklch(93.8% 0.008 210);
+  --color-deep: oklch(20% 0.014 220); /* the one dark band: footer + CTA */
+  --color-deep-2: oklch(25% 0.016 220);
+
+  /* Ink */
+  --color-ink: oklch(19% 0.012 220);
+  --color-ink-2: oklch(33% 0.012 220);
+  --color-muted: oklch(47% 0.012 220);
+  --color-on-deep: oklch(96% 0.006 210);
+  --color-on-deep-muted: oklch(78% 0.01 210);
+
+  /* Hairlines */
+  --color-rule: oklch(88.5% 0.008 210);
+  --color-rule-2: oklch(78% 0.012 210);
+  --color-rule-deep: oklch(34% 0.016 220);
+
+  /* Brand teal: the single signal. Primary action, live state, the droplet. */
+  --color-accent: #1f7a83;
+  --color-accent-hover: #196168;
+  --color-accent-ink: oklch(99% 0 0);
+  --color-accent-soft: oklch(94% 0.03 205);
+  --color-accent-line: oklch(70% 0.07 205);
+  --color-accent-on-deep: oklch(78% 0.09 200);
+  --color-focus: #1f7a83;
+
+  /* Second phase in drawings (the continuous phase), never used for UI */
+  --color-phase: oklch(80% 0.02 220);
+
+  /* Stand-in slots */
+  --color-slot: oklch(95% 0.006 210);
+  --color-slot-rule: oklch(76% 0.012 210);
+
+  /* Type */
+  --font-display: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+  --font-measured: var(--font-atkinson-mono), ui-monospace, monospace;
+  --display-weight: 500;
+  --tracking-display: -0.03em;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  --text-display: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem);
+
+  /* Space */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+
+  /* Shape */
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --radius-chip: 4px;
+  --rule-hair: 1px;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+  --measure: 62ch;
+  --nav-h: 64px;
+
+  /* Motion */
+  --dur-short: 160ms;
+  --dur-med: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Hairline figures (@lucasmarkes/hairline) read these */
+  --hairline-plate: var(--color-paper-2);
+  --hairline-hi: var(--color-accent);
+  --hairline-edge: var(--color-ink-2);
+  --hairline-mid: oklch(62% 0.012 220);
+  --hairline-lo: var(--color-rule-2);
+  --hairline-stroke: 1;
+}

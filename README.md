@@ -1,5 +1,7 @@
 # Peak Emulsions Website
 
+> **v2 draft in progress:** see [docs/v2-plan.md](docs/v2-plan.md) for the review, the plan and what changed. The site now uses `app/tokens.css` + `app/globals.css` (no Tailwind) and all copy lives in `content/site.ts`.
+
 Modern, component-based marketing website built with Next.js 14, TypeScript, and Tailwind CSS.
 
 ## 🚀 Quick Start

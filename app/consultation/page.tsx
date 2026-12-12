@@ -1,13 +1,8 @@
-import { ContactForm } from "@/components/sections/ContactForm"
+import type { Metadata } from "next"
+import { ContactPage } from "@/components/site/ContactPage"
 
-export default function ConsultationPage() {
-  return (
-    <div className="min-h-screen pt-20">
-      <ContactForm
-        title="Schedule a Technical Consultation"
-        description="Let's discuss how Peak Emulsions can help optimize your formulation processes. Our team will reach out to schedule a personalized consultation."
-        formType="consultation"
-      />
-    </div>
-  )
+export const metadata: Metadata = { title: "Technical consultation", description: "Book a technical call with the Peak Emulsions engineers." }
+
+export default function Page() {
+  return <ContactPage topic="consultation" />
 }

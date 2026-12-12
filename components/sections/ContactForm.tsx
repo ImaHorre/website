@@ -290,7 +290,7 @@ export function ContactForm({
               {/* Status Messages */}
               {submitStatus === "success" && (
                 <div className="mt-4 p-4 bg-green-50 text-green-800 rounded-lg text-center">
-                  Thank you! We've received your message and will get back to you within 24 hours.
+                  Thank you! We&apos;ve received your message and will get back to you within 24 hours.
                 </div>
               )}
               {submitStatus === "error" && (
